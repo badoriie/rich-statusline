@@ -339,6 +339,14 @@ fmt_remaining() {
 
 now_ts=$(date +%s)
 
+# Format a unix timestamp portably: GNU date (Linux) takes `-d @<ts>`,
+# BSD date (macOS) takes `-r <ts>` (on GNU, `-r` means "reference file").
+if date --version >/dev/null 2>&1; then
+  fmt_epoch() { date -d "@$1" "$2" 2>/dev/null; }
+else
+  fmt_epoch() { date -r "$1" "$2" 2>/dev/null; }
+fi
+
 five_part=""
 if [[ -n "$five_pct" ]]; then
   five_int=$(printf '%.0f' "$five_pct")
@@ -351,7 +359,7 @@ if [[ -n "$five_pct" ]]; then
   remaining_str=""
   if [[ "$five_reset" =~ ^[0-9]+$ ]]; then
     secs_left=$(( five_reset - now_ts ))
-    exact=$(date -r "$five_reset" '+%H:%M' 2>/dev/null)
+    exact=$(fmt_epoch "$five_reset" '+%H:%M')
     if [[ "$secs_left" -gt 0 ]]; then
       remaining_str=" ${WHITE}resets in ${RESET}$(fmt_remaining "$secs_left") (${exact})${RESET}"
     fi
@@ -371,7 +379,7 @@ if [[ -n "$seven_pct" ]]; then
   remaining_str=""
   if [[ "$seven_reset" =~ ^[0-9]+$ ]]; then
     secs_left=$(( seven_reset - now_ts ))
-    exact=$(date -r "$seven_reset" '+%d-%m %H:%M' 2>/dev/null)
+    exact=$(fmt_epoch "$seven_reset" '+%d-%m %H:%M')
     if [[ "$secs_left" -gt 0 ]]; then
       remaining_str=" ${WHITE}resets in ${RESET}$(fmt_remaining "$secs_left") (${exact})${RESET}"
     fi

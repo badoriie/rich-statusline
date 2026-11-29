@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/badoriie/rich-statusline/compare/v1.2.0...v1.2.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* show rate-limit reset times on Linux ([ac31092](https://github.com/badoriie/rich-statusline/commit/ac31092ff98d0a724e5220eae7a7cb68d8fd1b95))
+
 ## [1.2.0](https://github.com/badoriie/rich-statusline/compare/v1.1.1...v1.2.0) (2026-05-19)
 
 

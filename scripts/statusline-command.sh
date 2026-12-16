@@ -92,7 +92,10 @@ fi
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 home="$HOME"
-short_cwd="${cwd/#$home/\~}"
+short_cwd="$cwd"
+if [[ "$cwd" == "$home" || "$cwd" == "$home/"* ]]; then
+  short_cwd="~${cwd#"$home"}"
+fi
 
 # Color for a percentage value: green < 50, yellow < 80, red >= 80
 pct_color() {
@@ -397,3 +400,5 @@ for part in "${line4_parts[@]}"; do
   line4+="$part"
 done
 [[ -n "$line4" ]] && printf '%s\n' "$line4"
+
+exit 0

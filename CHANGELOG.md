@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/badoriie/rich-statusline/compare/v1.2.1...v1.2.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* render home directory as ~ and always exit 0 ([#15](https://github.com/badoriie/rich-statusline/issues/15)) ([4f25339](https://github.com/badoriie/rich-statusline/commit/4f25339a5937153ee578b026e46b856e5ad56ef9))
+
 ## [1.2.1](https://github.com/badoriie/rich-statusline/compare/v1.2.0...v1.2.1) (2026-11-29)
 
 
